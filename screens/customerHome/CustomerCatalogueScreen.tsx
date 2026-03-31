@@ -19,6 +19,8 @@ import {
 } from 'react-native';
 import { MaterialIcons, FontAwesome5, Ionicons, Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../types/navigation';
 
 type Product = {
   id: number;
@@ -49,8 +51,11 @@ type SortOption = {
 
 const { width } = Dimensions.get('window');
 
-const CustomerCatalogueScreen: React.FC = () => {
-  const navigation = useNavigation();
+type Props = NativeStackScreenProps<RootStackParamList, 'CustomerCatalogueScreen'>;
+
+
+const CustomerCatalogueScreen: React.FC<Props> = ({ navigation, route }) => {
+  // const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');

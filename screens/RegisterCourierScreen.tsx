@@ -665,6 +665,8 @@ const RegisterCourierScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
+
+
 // Enhanced Styles
 const styles = StyleSheet.create({
  safeArea: {
@@ -1005,13 +1007,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 16,
   },
-  loginLink: {
-    color: colors.neonRed,
-    fontSize: 14,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
-  }
+  // loginLink: {
+  //   color: colors.neonRed,
+  //   fontSize: 14,
+  //   fontWeight: '600',
+  //   textDecorationLine: 'underline',
+  // }
 }); 
-};
 
 export default RegisterCourierScreen;

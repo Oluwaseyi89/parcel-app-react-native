@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
+import { StyleSheet, View, Platform, Text } from 'react-native';
 import { createMaterialTopTabNavigator, MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs';
 import ViewPagerAdapter from 'react-native-tab-view-viewpager-adapter';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { RouteProp, useRoute, NavigationProp } from '@react-navigation/native';
 import { colors } from '../config/colors';
 import CourierDealScreen from './courierHome/CourierDealScreen';
 import CourierDispatchScreen from './courierHome/CourierDispatchScreen';
@@ -25,6 +25,10 @@ type CourierScreenProps = {
   navigation: any; // Using any for navigation to avoid complex type definitions
   route: RouteProp<RootStackParamList, 'courier'>;
 };
+
+interface CourierHeaderProps {
+  navigation: NavigationProp<RootStackParamList>;
+}
 
 // Create the tab navigator with proper typing
 const Tab = createMaterialTopTabNavigator<CourierTabParamList>();
@@ -72,16 +76,27 @@ const CourierScreen: React.FC<CourierScreenProps> = ({ navigation, route }) => {
   return (
     <View style={styles.container}>
       {/* Optional: Header component could be added here */}
-      {/* <CourierHeader navigation={navigation} /> */}
+      <CourierHeader navigation={navigation} />
       
-      <Tab.Navigator
+      {/* <Tab.Navigator
         initialRouteName="courierDeal"
         screenOptions={tabScreenOptions}
         pager={(props) => <ViewPagerAdapter {...props} />}
         tabBarPosition="top"
         backBehavior="none"
         sceneContainerStyle={styles.sceneContainer}
-      >
+      > */}
+
+      <Tab.Navigator
+  initialRouteName="courierDeal"
+  screenOptions={{
+    ...tabScreenOptions,
+    // sceneContainerStyle moved here as sceneStyle
+    sceneStyle: styles.sceneContainer,
+  }}
+  tabBarPosition="top"
+  backBehavior="none"
+>
         <Tab.Screen
           name="courierDeal"
           component={CourierDealScreen}
@@ -131,7 +146,7 @@ const CourierScreen: React.FC<CourierScreenProps> = ({ navigation, route }) => {
 export const CourierScreenAlternative: React.FC<CourierScreenProps> = ({ navigation, route }) => {
   return (
     <View style={styles.container}>
-      <Tab.Navigator
+      {/* <Tab.Navigator
         tabBarOptions={{
           activeTintColor: colors.neonRed,
           inactiveTintColor: colors.gray,
@@ -150,7 +165,30 @@ export const CourierScreenAlternative: React.FC<CourierScreenProps> = ({ navigat
           },
         }}
         pager={(props) => <ViewPagerAdapter {...props} />}
-      >
+      > */}
+
+
+      <Tab.Navigator
+  screenOptions={{
+    tabBarActiveTintColor: colors.neonRed,
+    tabBarInactiveTintColor: colors.gray,
+    tabBarLabelStyle: {
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    tabBarIndicatorStyle: {
+      backgroundColor: colors.neonRed,
+      height: 3,
+    },
+    tabBarStyle: {
+      backgroundColor: colors.pearlWhite,
+      elevation: 0,
+      shadowOpacity: 0,
+    },
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+>
         <Tab.Screen
           name="courierDeal"
           component={CourierDealScreen}
@@ -226,7 +264,7 @@ const courierTabs: TabConfig[] = [
 export const CourierScreenDynamic: React.FC<CourierScreenProps> = ({ navigation, route }) => {
   return (
     <View style={styles.container}>
-      <Tab.Navigator
+      {/* <Tab.Navigator
         initialRouteName="courierDeal"
         screenOptions={{
           tabBarActiveTintColor: colors.neonRed,
@@ -238,7 +276,24 @@ export const CourierScreenDynamic: React.FC<CourierScreenProps> = ({ navigation,
           tabBarItemStyle: styles.tabItem,
         }}
         pager={(props) => <ViewPagerAdapter {...props} />}
-      >
+      > */}
+
+
+      <Tab.Navigator
+  initialRouteName="courierDeal"
+  screenOptions={{
+    tabBarActiveTintColor: colors.neonRed,
+    tabBarInactiveTintColor: colors.gray,
+    tabBarLabelStyle: styles.tabLabel,
+    tabBarIndicatorStyle: styles.tabIndicator,
+    tabBarStyle: styles.tabBar,
+    tabBarScrollEnabled: true,
+    tabBarItemStyle: styles.tabItem,
+    // Add these instead of pager:
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+>
         {courierTabs.map((tab) => (
           <Tab.Screen
             key={tab.name}
@@ -256,7 +311,7 @@ export const CourierScreenDynamic: React.FC<CourierScreenProps> = ({ navigation,
 };
 
 // Header component (optional)
-const CourierHeader: React.FC<{ navigation: any }> = ({ navigation }) => {
+const CourierHeader: React.FC<{ navigation: CourierHeaderProps }> = ({ navigation }) => {
   return (
     <View style={styles.header}>
       <Text style={styles.headerTitle}>Courier Dashboard</Text>

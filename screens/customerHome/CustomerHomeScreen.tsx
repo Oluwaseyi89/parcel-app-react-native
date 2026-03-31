@@ -13,20 +13,23 @@ import {
   Alert,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UseFetchJSON } from '../../utils/useFetch';
 import { colors } from '../../config/colors';
 
+import { ScreenProps, Product, RootStackParamList } from '../../types/navigation';
+
 // TypeScript Interfaces
-interface Product {
-  id: string;
-  prod_photo: string;
-  prod_desc: string;
-  prod_name: string;
-  prod_model: string;
-  prod_price: number;
-  prod_qty: number;
-}
+// interface Product {
+//   id: string;
+//   prod_photo: string;
+//   prod_desc: string;
+//   prod_name: string;
+//   prod_model: string;
+//   prod_price: number;
+//   prod_qty: number;
+// }
 
 interface CustomerData {
   id: string;
@@ -41,6 +44,9 @@ interface State {
   loading: boolean;
 }
 
+type Props = NativeStackScreenProps<RootStackParamList, 'customer-home'>;
+
+
 type Action = 
   | { type: 'GET_ALL_PRODUCTS'; payload: Product[] }
   | { type: 'SET_CUSTOMER'; payload: CustomerData }
@@ -48,8 +54,8 @@ type Action =
   | { type: 'ADD_TO_CART'; payload: string }
   | { type: 'RESET_STATE' };
 
-const CustomerHomeScreen: React.FC = () => {
-  const navigation = useNavigation();
+const CustomerHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+  // const navigation = useNavigation();
   const { width } = useWindowDimensions();
   const [ipAddress, setIpAddress] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'home' | 'cart' | 'orders' | 'profile'>('home');

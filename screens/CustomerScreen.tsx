@@ -1,6 +1,6 @@
 // screens/CustomerScreen.tsx
 import React from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
+import { StyleSheet, View, Platform, Text } from 'react-native';
 import { createMaterialTopTabNavigator, MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs';
 import ViewPagerAdapter from 'react-native-tab-view-viewpager-adapter';
 import { RouteProp } from '@react-navigation/native';
@@ -13,6 +13,7 @@ import CustomerOrdersScreen from './customerHome/CustomerOrdersScreen';
 import CustomerDeliveriesScreen from './customerHome/CustomerDeliveriesScreen';
 import CustomerResolutionScreen from './customerHome/CustomerResolutionScreen';
 import { RootStackParamList } from '../types/navigation';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 // Define tab navigation param list
 export type CustomerTabParamList = {
@@ -26,13 +27,16 @@ export type CustomerTabParamList = {
 };
 
 // Define props for CustomerScreen
-type CustomerScreenProps = {
-  navigation: any;
-  route: RouteProp<RootStackParamList, 'customer'>;
-};
+// type CustomerScreenProps = {
+//   navigation: any;
+//   route: RouteProp<RootStackParamList, 'customer'>;
+// };
 
 // Create the tab navigator with proper typing
 const Tab = createMaterialTopTabNavigator<CustomerTabParamList>();
+
+type Props = NativeStackScreenProps<RootStackParamList, 'customer'>;
+
 
 // Tab screen options with TypeScript typing
 const tabScreenOptions: MaterialTopTabNavigationOptions = {
@@ -115,7 +119,7 @@ const customerTabs: CustomerTabConfig[] = [
 ];
 
 // Main CustomerScreen component
-const CustomerScreen: React.FC<CustomerScreenProps> = ({ navigation, route }) => {
+const CustomerScreen: React.FC<Props> = ({ navigation, route }) => {
   // Access route parameters if needed
   // const { someParam } = route.params || {};
 
@@ -124,14 +128,38 @@ const CustomerScreen: React.FC<CustomerScreenProps> = ({ navigation, route }) =>
       {/* Optional header can be added here */}
       {/* <CustomerHeader navigation={navigation} /> */}
       
-      <Tab.Navigator
+      {/* <Tab.Navigator
         initialRouteName="customerHome"
         screenOptions={tabScreenOptions}
         pager={(props) => <ViewPagerAdapter {...props} />}
         tabBarPosition="top"
         backBehavior="none"
         sceneContainerStyle={styles.sceneContainer}
-      >
+      > */}
+
+      {/* <Tab.Navigator
+  initialRouteName="customerHome"
+  screenOptions={{
+    ...tabScreenOptions,
+    tabBarPosition: 'top', // Use tabBarPosition here instead
+    // Remove: pager, sceneContainerStyle (not supported in v6)
+    // Add proper swipe/animation settings:
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+  backBehavior="none"
+> */}
+
+<Tab.Navigator
+  initialRouteName="customerHome"
+  screenOptions={{
+    ...tabScreenOptions,
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+  tabBarPosition="top"
+  backBehavior="none"
+>
         {customerTabs.map((tab) => (
           <Tab.Screen
             key={tab.name}
@@ -152,7 +180,7 @@ const CustomerScreen: React.FC<CustomerScreenProps> = ({ navigation, route }) =>
 export const CustomerScreenAlternative: React.FC<CustomerScreenProps> = ({ navigation, route }) => {
   return (
     <View style={styles.container}>
-      <Tab.Navigator
+      {/* <Tab.Navigator
         tabBarOptions={{
           activeTintColor: colors.neonRed,
           inactiveTintColor: colors.gray,
@@ -172,7 +200,30 @@ export const CustomerScreenAlternative: React.FC<CustomerScreenProps> = ({ navig
           scrollEnabled: true,
         }}
         pager={(props) => <ViewPagerAdapter {...props} />}
-      >
+      > */}
+
+      <Tab.Navigator
+  screenOptions={{
+    tabBarActiveTintColor: colors.neonRed,
+    tabBarInactiveTintColor: colors.gray,
+    tabBarLabelStyle: {
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    tabBarIndicatorStyle: {
+      backgroundColor: colors.neonRed,
+      height: 3,
+    },
+    tabBarStyle: {
+      backgroundColor: colors.pearlWhite,
+      elevation: 0,
+      shadowOpacity: 0,
+    },
+    tabBarScrollEnabled: true,
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+>
         <Tab.Screen
           name="customerHome"
           component={CustomerHomeScreen}
@@ -217,13 +268,23 @@ export const CustomerScreenAlternative: React.FC<CustomerScreenProps> = ({ navig
 export const CustomerScreenSimple: React.FC<CustomerScreenProps> = ({ navigation }) => {
   return (
     <View style={styles.container}>
-      <Tab.Navigator
+      {/* <Tab.Navigator
         tabBarOptions={{
           activeTintColor: colors.neonRed,
           labelStyle: { color: colors.neonRed }
         }}
         pager={props => <ViewPagerAdapter {...props} />}
-      >
+      > */}
+
+
+      <Tab.Navigator
+  screenOptions={{
+    tabBarActiveTintColor: colors.neonRed,
+    tabBarLabelStyle: { color: colors.neonRed },
+    swipeEnabled: true,
+    animationEnabled: true,
+  }}
+>
         <Tab.Screen name="customerHome" component={CustomerHomeScreen} options={{ title: "Home" }} />
         <Tab.Screen name="customerCatalogue" component={CustomerCatalogueScreen} options={{ title: "Catalogue" }} />
         <Tab.Screen name="customerHotDeals" component={CustomerHotDealsScreen} options={{ title: "HotDeals" }} />

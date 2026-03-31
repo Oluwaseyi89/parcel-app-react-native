@@ -166,7 +166,7 @@ const CustomerOrdersScreen: React.FC = () => {
       case 'shipped': return <FontAwesome5 name="shipping-fast" size={14} color="#5B21B6" />;
       case 'delivered': return <MaterialIcons name="check-circle" size={16} color="#065F46" />;
       case 'cancelled': return <MaterialIcons name="cancel" size={16} color="#991B1B" />;
-      default: return <MaterialIcons name="package" size={16} color="#374151" />;
+      default: return <MaterialIcons name="inventory" size={16} color="#374151" />;
     }
   };
 
@@ -594,7 +594,9 @@ const CustomerOrdersScreen: React.FC = () => {
           style={styles.sortButton}
           onPress={() => setShowSortModal(true)}
         >
-          <Feather name="arrow-up-down" size={18} color="#4B5563" />
+          <Feather name="arrow-up" size={18} color="#4B5563" />
+          <Feather name="arrow-down" size={18} color="#4B5563" />
+
           <Text style={styles.sortButtonText}>
             Sort: {sortBy === 'date' ? 'Date' : sortBy === 'total' ? 'Total' : 'Items'}
           </Text>

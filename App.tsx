@@ -42,15 +42,17 @@ initializeAuth();
 }, [initializeCart, initializeAuth]);
 
 return (
+
+ 
 <NavigationContainer>
-<Stack.Navigator
-initialRouteName="login"
-screenOptions={{
-animationTypeForReplace: 'pop',
-headerShown: false,
-animationEnabled: true
-}}
->
+  <Stack.Navigator
+    initialRouteName="login"
+    screenOptions={{
+      headerShown: false,
+      animation: 'slide_from_right' // or 'default', 'none', 'fade', 'slide_from_bottom', etc.
+    }}
+  >
+ 
 <Stack.Screen name="login" component={LoginScreen} />
 <Stack.Screen name="registerCustomer" component={RegisterCustomerScreen} />
 <Stack.Screen name="registerVendor" component={RegisterVendorScreen} />
